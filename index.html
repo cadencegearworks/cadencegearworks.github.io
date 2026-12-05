@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence Gearworks | Custom Laser Engraving & 3D Printing</title>
+<meta name="description" content="Custom laser engraving, cutting and 3D printing in Malaysia: surname keychains, name tags, ABS labels, fridge magnets and corporate gifts. Order on WhatsApp.">
+<style>
+  /* ---------- Colour variables: change once, updates everywhere ---------- */
+  :root {
+    --wood: #b5823c;
+    --wood-dark: #7a5424;
+    --ink: #2b2620;
+    --paper: #faf6ef;
+    --card: #ffffff;
+    --muted: #6f665b;
+    --line: #e4d9c7;
+    --green: #25d366;
+    --red: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  body.no-scroll { overflow: hidden; }   /* stop page scrolling behind the detail panel */
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Header ---------- */
+  header { background: var(--ink); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: .5px; text-decoration: none; }
+  .logo span { color: var(--wood); }
+  nav a { text-decoration: none; margin-left: 18px; font-size: .95rem; opacity: .85; }
+  nav a:hover { opacity: 1; }
+  @media (max-width: 600px) { nav { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 20px 40px; text-align: center; }
+  .hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2; margin-bottom: 12px; }
+  .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; font-size: 1.05rem; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; }
+  .btn-wa { background: var(--green); color: #fff; }
+  .btn-outline { border: 2px solid var(--wood-dark); color: var(--wood-dark); background: transparent; }
+  .hero .btn-outline { margin-left: 8px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 40px 0; }
+  h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 20px; }
+
+  /* ---------- Search + filter chips ---------- */
+  .search { width: 100%; padding: 12px 16px; border: 2px solid var(--line); border-radius: 12px; font-size: 1rem; background: #fff; font-family: inherit; }
+  .search:focus { outline: none; border-color: var(--wood); }
+  .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-label { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 6px; }
+  .chip { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-size: .9rem; font-weight: 600; cursor: pointer; color: var(--ink); font-family: inherit; }
+  .chip:hover { border-color: var(--wood); }
+  .chip.active { background: var(--wood-dark); border-color: var(--wood-dark); color: #fff; }
+  .chip.tag.active { background: var(--wood); border-color: var(--wood); }
+  .result-count { font-size: .9rem; color: var(--muted); margin: 0 0 16px; }
+  .result-count button { background: none; border: none; color: var(--wood-dark); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: .9rem; margin-left: 6px; }
+
+  /* ---------- Side panel layout ---------- */
+  .shop { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
+  .sidebar {
+    position: sticky;              /* freezes the panel while you scroll */
+    top: 76px;                     /* stops just under the sticky header */
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    background: var(--card); border-radius: 14px; padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  .sidebar .chip-row { flex-direction: column; overflow: visible; gap: 6px; }
+  .sidebar .chip { width: 100%; text-align: left; border-radius: 10px; display: flex; justify-content: space-between; }
+  .sidebar .chip small { opacity: .7; font-weight: 600; }
+  @media (max-width: 800px) {
+    .shop { grid-template-columns: 1fr; gap: 12px; }
+    .sidebar { position: static; max-height: none; padding: 14px; }
+    .sidebar .chip-row { flex-direction: row; overflow-x: auto; }
+    .sidebar .chip { width: auto; }
+    .sidebar .chip small { margin-left: 6px; }
+  }
+
+  /* ---------- Product cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.07); display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+  .img { aspect-ratio: 1 / 1; background: #efe6d6; display: flex; align-items: center; justify-content: center; color: var(--wood-dark); font-size: .9rem; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .cat { font-size: .75rem; font-weight: 700; color: var(--wood-dark); text-transform: uppercase; letter-spacing: .5px; }
+  .card h3 { font-size: 1.05rem; margin: 2px 0 4px; }
+  .card p { color: var(--muted); font-size: .92rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tags span { font-size: .72rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; color: var(--muted); }
+  .price { font-weight: 800; color: var(--wood-dark); margin: 10px 0; font-size: 1.1rem; }
+  .card .btn { text-align: center; font-size: .95rem; padding: 10px; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* ---------- Product detail panel (pop-up) ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(30,25,20,.55); z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.open { display: flex; }
+  .detail { background: var(--paper); border-radius: 18px; width: 100%; max-width: 980px; max-height: calc(100vh - 40px); overflow-y: auto; position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+  .close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.9); font-size: 1.4rem; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+  .gallery { padding: 20px; }
+  /* On computers: photo stays still, only the right side scrolls */
+  @media (min-width: 761px) {
+    .detail { overflow: hidden; }
+    .info { overflow-y: auto; max-height: calc(100vh - 40px); }
+  }
+  .thumbs button { font-size: .6rem; color: var(--wood-dark); }
+  .gallery .img { border-radius: 14px; }
+  .thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+  .thumbs button { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 10px; border: 2px solid var(--line); overflow: hidden; padding: 0; cursor: pointer; background: #efe6d6; }
+  .thumbs button.active { border-color: var(--wood-dark); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+  .info { padding: 24px 24px 24px 4px; }
+  .info h2 { font-size: 1.5rem; margin: 2px 0 6px; padding-right: 40px; }
+  .info .price { font-size: 1.4rem; margin: 4px 0 12px; }
+  .info .long { color: var(--ink); margin-bottom: 14px; white-space: pre-line; }
+  .specs { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: .92rem; }
+  .specs td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .specs td:first-child { color: var(--muted); width: 38%; }
+
+  /* Order form */
+  .order-box { background: var(--card); border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .order-box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+  .field label .req { color: var(--red); }
+  .field .hint { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font-size: 1rem; font-family: inherit; background: #fff; }
+  .field textarea { min-height: 80px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--wood); }
+  .field.error input, .field.error select, .field.error textarea { border-color: var(--red); }
+  .field .err { color: var(--red); font-size: .8rem; display: none; }
+  .field.error .err { display: block; }
+
+  /* Surname picker */
+  .sn-search { margin-bottom: 8px; }
+  .sn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; max-height: 330px; overflow-y: auto; padding: 2px; }
+  .sn { border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 4px 4px 2px; cursor: pointer; text-align: center; font-family: inherit; color: var(--ink); }
+  .sn img { width: 100%; aspect-ratio: 1; display: block; border-radius: 6px; }
+  .sn b { display: block; font-size: 1rem; line-height: 1.3; }
+  .sn small { display: block; font-size: .65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sn:hover { border-color: var(--wood); }
+  .sn.active { border-color: var(--wood-dark); background: #f3e9d8; box-shadow: 0 0 0 2px var(--wood-dark) inset; }
+  .sn.other { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 96px; font-weight: 700; font-size: .8rem; }
+  .sn.other span { font-size: 1.6rem; line-height: 1; }
+  .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .slot { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; border-radius: 999px; background: #f3e9d8; border: 2px solid var(--wood-dark); font-weight: 700; font-size: .9rem; }
+  .slot.empty { background: #fff; border-style: dashed; border-color: var(--line); color: var(--muted); font-weight: 500; padding-right: 10px; }
+  .slot button { border: none; background: var(--wood-dark); color: #fff; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: .8rem; line-height: 1; }
+  .sn-add { display: none; gap: 6px; margin-top: 8px; }
+  .sn-add input { flex: 1; }
+  .sn-add button { padding: 0 14px; border-radius: 10px; border: none; background: var(--wood-dark); color: #fff; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .packs label { border: 2px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; background: #fff; display: block; }
+  .packs input { display: none; }
+  .packs label:has(input:checked) { border-color: var(--wood-dark); background: #f3e9d8; }
+  .packs b { display: block; font-size: 1rem; }
+  .packs .pp { display: block; color: var(--wood-dark); font-weight: 800; }
+  .packs small { display: block; color: var(--muted); font-size: .75rem; }
+  .sn-chosen { font-size: .9rem; margin: 2px 0 8px; color: var(--wood-dark); font-weight: 700; min-height: 1.4em; }
+  .sn-other-input { padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font-size: 1rem; font-family: inherit; }
+  .sn-none { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; padding: 6px 0; }
+
+  .qty { display: flex; align-items: center; gap: 0; width: max-content; }
+  .qty button { width: 42px; height: 42px; border: 2px solid var(--line); background: #fff; font-size: 1.2rem; cursor: pointer; font-family: inherit; }
+  .qty button:first-child { border-radius: 10px 0 0 10px; }
+  .qty button:last-child { border-radius: 0 10px 10px 0; }
+  .qty input { width: 60px; height: 42px; text-align: center; border: 2px solid var(--line); border-left: none; border-right: none; border-radius: 0; font-size: 1rem; }
+
+  .delivery { display: grid; gap: 6px; }
+  .delivery label { display: flex; align-items: center; gap: 8px; font-weight: 500; border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; background: #fff; }
+  .delivery input { width: auto; accent-color: var(--wood-dark); }
+  .delivery label:has(input:checked) { border-color: var(--wood-dark); }
+  .delivery .cost { margin-left: auto; color: var(--muted); font-size: .9rem; }
+
+  .total { border-top: 2px dashed var(--line); margin-top: 14px; padding-top: 12px; font-size: .92rem; }
+  .total .row { display: flex; justify-content: space-between; }
+  .total .grand { font-weight: 800; font-size: 1.15rem; color: var(--wood-dark); margin-top: 4px; }
+  .total .note { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+  .order-box .btn-wa { width: 100%; margin-top: 14px; text-align: center; }
+
+  @media (max-width: 760px) {
+    .overlay { padding: 0; align-items: flex-end; }
+    .detail { grid-template-columns: 1fr; border-radius: 18px 18px 0 0; max-height: 94vh; }
+    .info { padding: 0 20px 24px; }
+  }
+
+  /* ---------- Custom / bulk ---------- */
+  .custom { background: var(--ink); color: #fff; border-radius: 18px; padding: 36px 28px; }
+  .custom .sub { color: #d8cfc2; }
+  .custom ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 24px; margin-bottom: 24px; }
+  .custom li::before { content: "✔ "; color: var(--wood); font-weight: 700; }
+
+  /* ---------- How to order ---------- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; counter-reset: step; }
+  .step { background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .step::before { counter-increment: step; content: counter(step); display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: var(--wood); color: #fff; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step h3 { font-size: 1rem; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--ink); color: #d8cfc2; padding: 32px 0; margin-top: 32px; font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer a { color: #fff; }
+
+  /* ---------- Floating WhatsApp button ---------- */
+  .float-wa { position: fixed; right: 18px; bottom: 18px; background: var(--green); color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.25); text-decoration: none; font-size: 1.6rem; z-index: 20; }
+
+  /* ---------- Language switch ---------- */
+  .lang { display: flex; background: rgba(255,255,255,.1); border-radius: 999px; padding: 3px; margin-left: 18px; }
+  .logo { white-space: nowrap; }
+  .lang button { white-space: nowrap; border: none; background: none; color: #fff; opacity: .75; font: inherit; font-size: .85rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--wood); opacity: 1; }
+  header .right { display: flex; align-items: center; }
+  @media (max-width: 600px) { .logo { font-size: 1.05rem; } .lang { margin-left: 8px; } .lang button { padding: 5px 9px; } }
+  :lang(zh) body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">⚙ Cadence <span>Gearworks</span></a>
+    <div class="right">
+      <nav>
+        <a href="#products" data-t="navProducts"></a>
+        <a href="#custom" data-t="navCustom"></a>
+        <a href="#order" data-t="navOrder"></a>
+      </nav>
+      <!-- Language switch -->
+      <div class="lang" id="lang">
+        <button data-lang="zh">中文</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ms">BM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <h1 data-t="heroTitle"></h1>
+  <p data-t="heroText"></p>
+  <a class="btn btn-wa" id="hero-wa" href="#" data-t="heroOrder"></a>
+  <a class="btn btn-outline" href="#products" data-t="heroSee"></a>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <h2 data-t="productsTitle"></h2>
+    <p class="sub" data-t="productsSub"></p>
+
+    <div class="shop">
+      <!-- LEFT: side panel that stays in place while scrolling -->
+      <aside class="sidebar">
+        <input class="search" id="search" type="search" data-tp="searchPh">
+        <div class="chip-label" data-t="category"></div>
+        <div class="chip-row" id="cat-chips"></div>
+        <div class="chip-label" data-t="shopBy"></div>
+        <div class="chip-row" id="tag-chips"></div>
+      </aside>
+
+      <!-- RIGHT: product cards -->
+      <div class="main">
+        <div class="result-count" id="result-count"></div>
+        <div class="grid" id="product-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap">
+    <div class="custom">
+      <h2 data-t="customTitle"></h2>
+      <p class="sub" data-t="customSub"></p>
+      <ul>
+        <li data-t="c1"></li>
+        <li data-t="c2"></li>
+        <li data-t="c3"></li>
+        <li data-t="c4"></li>
+        <li data-t="c5"></li>
+        <li data-t="c6"></li>
+      </ul>
+      <a class="btn btn-wa" id="custom-wa" href="#" data-t="askQuote"></a>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2 data-t="howTitle"></h2>
+    <p class="sub" data-t="howSub"></p>
+    <div class="steps">
+      <div class="step"><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
+      <div class="step"><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
+      <div class="step"><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
+      <div class="step"><h3 data-t="s4t"></h3><p data-t="s4p"></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff">Cadence Gearworks</strong><br>
+      <span data-t="footServices"></span>
+    </div>
+    <div>
+      <span data-t="footAlso"></span>
+      <!-- EDIT: shop links -->
+      <a href="https://shopee.com.my/cadencegearworks" target="_blank" rel="noopener">Shopee</a> ·
+      <a href="https://www.lazada.com.my/shop/cadence-gearworks" target="_blank" rel="noopener">Lazada</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="float-wa" href="#" aria-label="WhatsApp">💬</a>
+
+<!-- Product detail pop-up (filled in by JavaScript) -->
+<div class="overlay" id="overlay">
+  <div class="detail" id="detail" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+{
+  /* =========================================================
+     EDIT HERE: the only part you normally need to change
+
+     Text in 3 languages is written like this:
+       { en: "English", zh: "中文", ms: "Bahasa Melayu" }
+     If a language is missing, English is shown instead.
+     ========================================================= */
+
+  // WhatsApp number: country code 60, no "+", no dashes, no leading 0
+  const WHATSAPP = "60189073683";
+
+  // Language used when the visitor's phone is not Chinese or Malay
+  const DEFAULT_LANG = "en";
+
+  // Delivery choices. cost: a number in RM, or null for "quoted after". EDIT: real postage
+  const DELIVERY = [
+    { id: "west",   cost: 6.00, label: { en: "Postage: West Malaysia",   zh: "邮寄：西马",       ms: "Pos: Semenanjung" } },
+    { id: "east",   cost: 9.00, label: { en: "Postage: Sabah / Sarawak", zh: "邮寄：沙巴／砂拉越", ms: "Pos: Sabah / Sarawak" } },
+    { id: "pickup", cost: 0,    label: { en: "Self pickup",              zh: "自取",            ms: "Ambil sendiri" } }
+  ];
+
+  // Categories: the English name is the key used by products
+  const CATEGORIES = {
+    "Keychains":          { en: "Keychains",          zh: "钥匙扣",     ms: "Rantai Kunci" },
+    "Name Tags & Labels": { en: "Name Tags & Labels", zh: "名牌与标签",  ms: "Tag Nama & Label" },
+    "Magnets":            { en: "Magnets",            zh: "冰箱贴",     ms: "Magnet" },
+    "Games & Gifts":      { en: "Games & Gifts",      zh: "游戏与礼品",  ms: "Permainan & Hadiah" },
+    "Custom Services":    { en: "Custom Services",    zh: "定制服务",   ms: "Servis Tempahan" }
+  };
+
+  // "Shop by" tags
+  const TAGS = {
+    "CNY":      { en: "🧧 CNY",      zh: "🧧 新年",   ms: "🧧 Tahun Baru Cina" },
+    "Gift":     { en: "🎁 Gift",     zh: "🎁 礼物",   ms: "🎁 Hadiah" },
+    "Business": { en: "🏢 Business", zh: "🏢 商用",   ms: "🏢 Perniagaan" },
+    "Wood":     { en: "🪵 Wood",     zh: "🪵 木制",   ms: "🪵 Kayu" },
+    "3D Print": { en: "🖨 3D Print", zh: "🖨 3D打印", ms: "🖨 Cetakan 3D" }
+  };
+
+  // Surnames with a ready design (photo: images/surnames/u + Unicode code + .jpg, e.g. 陈 = u9648.jpg)
+  // [Chinese character, spellings people may search with]
+  const SURNAMES = [["白", "Bai Pek Pak"], ["曹", "Cao Chow Choo Tsao"], ["陈", "Chen Tan Chan Chin"], ["丁", "Ding Teng Ting"], ["范", "Fan Huang Faan"], ["方", "Fang Fong Png Hong"], ["冯", "Feng Fong Pang"], ["傅", "Fu Foo Poh"], ["顾", "Gu Koo Kuo"], ["古", "Gu Koo Kho"], ["韩", "Han Hon Hang"], ["何", "He Ho Hoh"], ["贺", "He Ho"], ["胡", "Hu Ho Woo Ooi"], ["黄", "Huang Wong Ng Ooi Wee"], ["纪", "Ji Kee Kei"], ["蒋", "Jiang Chiang Cheong"], ["姜", "Jiang Keong Kiang"], ["金", "Jin Kim Kum Kam"], ["孔", "Kong Khong"], ["李", "Li Lee"], ["廖", "Liao Liew Leow"], ["林", "Lin Lim Lam"], ["柳", "Liu Lau Liew"], ["刘", "Liu Lau Low Lew"], ["吕", "Lu Lui Loo"], ["罗", "Luo Loh Lo Law"], ["马", "Ma Beh Mah"], ["孟", "Meng Mang Beng"], ["潘", "Pan Phua Poon Pang"], ["彭", "Peng Phang Pang"], ["钱", "Qian Chin Chee"], ["秦", "Qin Chin Chun"], ["任", "Ren Yam Jim"], ["沈", "Shen Sim Sum Shum"], ["史", "Shi Soo See"], ["施", "Shi Sze Si"], ["宋", "Song Soong Sung"], ["苏", "Su Soh Soo So"], ["孙", "Sun Soon Suen"], ["唐", "Tang Tong Thong"], ["陶", "Tao Toh To"], ["王", "Wang Ong Wong Heng"], ["魏", "Wei Gwee Ngai Ngui"], ["吴", "Wu Goh Ng"], ["巫", "Wu Boo Moo"], ["伍", "Wu Ng Goh"], ["谢", "Xie Chia Tse Seah Cheah"], ["徐", "Xu Chee Tsui Choi"], ["许", "Xu Khoo Koh Hui Hsu"], ["薛", "Xue Seet Sih"], ["严", "Yan Giam Yim"], ["杨", "Yang Yeoh Yeo Yong"], ["姚", "Yao Yeow Yiu"], ["叶", "Ye Yap Yip Yeap"], ["尹", "Yin Wan Yun"], ["殷", "Yin Yan"], ["余", "Yu Yee Ee"], ["袁", "Yuan Yuen Wan Woon"], ["詹", "Zhan Chiam Jim"], ["章", "Zhang Cheong Chiong"], ["张", "Zhang Teo Cheong Chong Chang"], ["赵", "Zhao Teo Chiu Chew"], ["郑", "Zheng Tay Teh Cheng"], ["周", "Zhou Chew Chow Chau"], ["朱", "Zhu Choo Chu Chua"], ["庄", "Zhuang Chong Chng"], ["邹", "Zou Chow Chau Chew"]];
+
+  /* Products
+     id       : short unique name, used in the page link (e.g. #keychain-surname)
+     price    : number, or null for "Ask for price"
+     packs    : optional pack prices, e.g. [{ qty: 1, price: 5.40 }, { qty: 2, price: 9.90 }]
+     deal     : optional bundle price, e.g. { qty: 2, total: 25.80 } = 2 for RM25.80
+     images   : list of photos; the first one shows on the card
+     details  : rows in the spec table: [label, value]
+     options  : questions the buyer answers. type: "text" | "select" | "textarea" | "surname"
+                label is shown to the buyer; the English label is used in your WhatsApp order
+  */
+  const PRODUCTS = [
+    {
+      id: "keychain-surname",
+      category: "Keychains",
+      tags: ["CNY", "Gift", "Wood"],
+      name: { en: "Wooden Surname Keychain", zh: "木制姓氏钥匙扣", ms: "Rantai Kunci Nama Keluarga Kayu" },
+      desc: { en: "Your Chinese surname laser-cut in plywood, with a random-style keyring.",
+              zh: "激光切割的木制姓氏，配随机款钥匙圈。",
+              ms: "Nama keluarga Cina anda dipotong laser pada papan lapis, dengan gelang kunci gaya rawak." },
+      long: { en: "Your family surname cut from natural plywood with an engraved border. Light, smooth edges and finished with a keyring picked at random from our collection, so every one is a little different.\nA small, meaningful gift for family, CNY or reunions.",
+              zh: "用天然胶合板切割您的姓氏，并雕刻边框。轻巧、边缘光滑，钥匙圈从我们的系列中随机搭配，每一个都略有不同。\n送给家人、新年或团聚的小小心意。",
+              ms: "Nama keluarga anda dipotong daripada papan lapis asli dengan bingkai berukir. Ringan, tepi licin dan dilengkapi gelang kunci yang dipilih secara rawak daripada koleksi kami, jadi setiap satu sedikit berbeza.\nHadiah kecil yang bermakna untuk keluarga, Tahun Baru Cina atau perjumpaan." },
+      price: 5.40,
+      // Pack prices. EDIT: your real prices. qty = how many keychains in the pack
+      packs: [
+        { qty: 1, price: 5.40 },
+        { qty: 2, price: 9.90 },
+        { qty: 5, price: 22.90 }
+      ],
+      images: ["images/keychain-surname.jpg", "images/keychain-surname-2.jpg", "images/keyring-random.jpg"],
+      details: [
+        [{ en: "Material", zh: "材料", ms: "Bahan" },     { en: "Plywood, natural wood colour", zh: "胶合板，天然木色", ms: "Papan lapis, warna kayu asli" }],
+        [{ en: "Size", zh: "尺寸", ms: "Saiz" },          { en: "About 4 × 4 cm (varies by character)", zh: "约 4 × 4 厘米（视字而定）", ms: "Kira-kira 4 × 4 cm (bergantung pada aksara)" }],
+        [{ en: "Keyring", zh: "钥匙圈", ms: "Gelang kunci" }, { en: "Random style from our collection (see last photo)", zh: "随机款式（见最后一张图）", ms: "Gaya rawak daripada koleksi kami (lihat gambar terakhir)" }],
+        [{ en: "Making time", zh: "制作时间", ms: "Masa membuat" }, { en: "1–3 working days", zh: "1–3 个工作日", ms: "1–3 hari bekerja" }]
+      ],
+      options: [
+        { type: "surname", required: true,
+          label: { en: "Surnames", zh: "姓氏", ms: "Nama keluarga" },
+          hint: { en: "Tap a surname to add it. Pick one for each keychain in your pack (same surname twice is fine).",
+                  zh: "点击姓氏即可加入。每个钥匙扣选一个（可重复）。",
+                  ms: "Ketik nama keluarga untuk menambah. Pilih satu untuk setiap rantai kunci (boleh ulang)." } }
+      ]
+    }
+  ];
+
+  /* ---------- Words on the page (buttons, labels, messages) ---------- */
+  const UI = {
+    navProducts:  { en: "Products", zh: "产品", ms: "Produk" },
+    navCustom:    { en: "Custom & Bulk", zh: "定制与批量", ms: "Tempahan & Pukal" },
+    navOrder:     { en: "How to Order", zh: "如何订购", ms: "Cara Membeli" },
+    heroTitle:    { en: "Custom laser engraving<br>&amp; 3D printing", zh: "定制激光雕刻<br>与3D打印", ms: "Ukiran laser<br>&amp; cetakan 3D tempahan" },
+    heroText:     { en: "Personalised keychains, name tags, labels, magnets and gifts. Made to order in Malaysia.",
+                    zh: "个性化钥匙扣、名牌、标签、冰箱贴和礼品。马来西亚本地订制。",
+                    ms: "Rantai kunci, tag nama, label, magnet dan hadiah peribadi. Dibuat atas tempahan di Malaysia." },
+    heroOrder:    { en: "💬 Order on WhatsApp", zh: "💬 WhatsApp 下单", ms: "💬 Tempah di WhatsApp" },
+    heroSee:      { en: "See products", zh: "查看产品", ms: "Lihat produk" },
+    productsTitle:{ en: "Products", zh: "产品", ms: "Produk" },
+    productsSub:  { en: "Tap a product to see details and order.", zh: "点击产品查看详情并下单。", ms: "Ketik produk untuk butiran dan tempahan." },
+    searchPh:     { en: "🔍 Search", zh: "🔍 搜索", ms: "🔍 Cari" },
+    category:     { en: "Category", zh: "类别", ms: "Kategori" },
+    shopBy:       { en: "Shop by", zh: "按主题", ms: "Beli ikut" },
+    all:          { en: "All", zh: "全部", ms: "Semua" },
+    showing:      { en: "Showing {n} of {t} products", zh: "显示 {n} / {t} 件产品", ms: "Menunjukkan {n} daripada {t} produk" },
+    clear:        { en: "Clear filters", zh: "清除筛选", ms: "Kosongkan penapis" },
+    noMatch:      { en: "No products match.<br>Try another word, or message us. We do custom orders too!",
+                    zh: "没有符合的产品。<br>换个关键词，或联系我们，我们也接受定制！",
+                    ms: "Tiada produk sepadan.<br>Cuba perkataan lain, atau hubungi kami. Kami juga terima tempahan khas!" },
+    viewDetails:  { en: "View details", zh: "查看详情", ms: "Lihat butiran" },
+    askPrice:     { en: "Ask for price", zh: "询价", ms: "Tanya harga" },
+    quoteReq:     { en: "Quote on request", zh: "报价另议", ms: "Sebut harga atas permintaan" },
+    customTitle:  { en: "Custom & bulk orders", zh: "定制与批量订单", ms: "Tempahan khas & pukal" },
+    customSub:    { en: "Have your own design or need many pieces? Send us your idea and we'll quote you.",
+                    zh: "有自己的设计或需要大量订购？告诉我们您的想法，我们为您报价。",
+                    ms: "Ada reka bentuk sendiri atau perlukan kuantiti banyak? Hantar idea anda dan kami beri sebut harga." },
+    c1: { en: "Company name tags", zh: "公司名牌", ms: "Tag nama syarikat" },
+    c2: { en: "Engraved ABS labels &amp; signs", zh: "雕刻ABS标签与指示牌", ms: "Label &amp; papan tanda ABS berukir" },
+    c3: { en: "Event &amp; wedding favours", zh: "活动与婚礼小礼物", ms: "Cenderahati acara &amp; perkahwinan" },
+    c4: { en: "CNY corporate gifts", zh: "新年企业礼品", ms: "Hadiah korporat Tahun Baru Cina" },
+    c5: { en: "Acrylic &amp; wood laser cutting", zh: "亚克力与木材激光切割", ms: "Potongan laser akrilik &amp; kayu" },
+    c6: { en: "3D printing &amp; CAD design", zh: "3D打印与CAD设计", ms: "Cetakan 3D &amp; reka bentuk CAD" },
+    askQuote:     { en: "💬 Ask for a quote", zh: "💬 询问报价", ms: "💬 Minta sebut harga" },
+    howTitle:     { en: "How to order", zh: "如何订购", ms: "Cara membeli" },
+    howSub:       { en: "Simple and direct, no app or account needed.", zh: "简单直接，无需应用程序或账户。", ms: "Mudah dan terus, tiada aplikasi atau akaun diperlukan." },
+    s1t: { en: "Choose &amp; fill in", zh: "选择并填写", ms: "Pilih &amp; isi" },
+    s1p: { en: "Tap a product, fill in your name or design, quantity and delivery.", zh: "点击产品，填写名字或设计、数量和配送方式。", ms: "Ketik produk, isi nama atau reka bentuk, kuantiti dan penghantaran." },
+    s2t: { en: "Send on WhatsApp", zh: "WhatsApp 发送", ms: "Hantar di WhatsApp" },
+    s2p: { en: "Your full order is typed for you. Just press send.", zh: "订单内容已自动填好，按发送即可。", ms: "Pesanan anda ditaip untuk anda. Tekan hantar sahaja." },
+    s3t: { en: "Confirm &amp; pay", zh: "确认并付款", ms: "Sahkan &amp; bayar" },
+    s3p: { en: "We confirm your order and final total. Pay by DuitNow QR or bank transfer.", zh: "我们确认订单和总价。可用 DuitNow QR 或银行转账付款。", ms: "Kami sahkan pesanan dan jumlah akhir. Bayar dengan DuitNow QR atau pindahan bank." },
+    s4t: { en: "Receive", zh: "收货", ms: "Terima" },
+    s4p: { en: "We make it and ship to you, or you pick up locally.", zh: "我们制作后寄给您，或您自取。", ms: "Kami buat dan pos kepada anda, atau ambil sendiri." },
+    footServices: { en: "Laser engraving · Laser cutting · 3D printing", zh: "激光雕刻 · 激光切割 · 3D打印", ms: "Ukiran laser · Potongan laser · Cetakan 3D" },
+    footAlso:     { en: "Also on:", zh: "也可在：", ms: "Juga di:" },
+    orderItem:    { en: "Order this item", zh: "订购此产品", ms: "Tempah barang ini" },
+    reqQuote:     { en: "Request a quote", zh: "索取报价", ms: "Minta sebut harga" },
+    choosePack:   { en: "Choose pack", zh: "选择套装", ms: "Pilih pek" },
+    pc:           { en: "{n} pc", zh: "{n} 个", ms: "{n} keping" },
+    pcs:          { en: "{n} pcs", zh: "{n} 个", ms: "{n} keping" },
+    quantity:     { en: "Quantity", zh: "数量", ms: "Kuantiti" },
+    delivery:     { en: "Delivery", zh: "配送", ms: "Penghantaran" },
+    postcode:     { en: "Postcode", zh: "邮区编号", ms: "Poskod" },
+    postcodeHint: { en: "Helps us confirm postage. Full address can be sent later on WhatsApp.", zh: "方便我们确认邮费。完整地址可稍后在WhatsApp发送。", ms: "Membantu kami mengesahkan pos. Alamat penuh boleh dihantar kemudian di WhatsApp." },
+    free:         { en: "free", zh: "免费", ms: "percuma" },
+    quoted:       { en: "quoted", zh: "另报", ms: "disebut harga" },
+    choose:       { en: "Choose…", zh: "请选择…", ms: "Pilih…" },
+    fillIn:       { en: "Please fill this in", zh: "请填写此项", ms: "Sila isi ruangan ini" },
+    fillSurnames: { en: "Please choose a surname for every keychain", zh: "请为每个钥匙扣选择姓氏", ms: "Sila pilih nama keluarga untuk setiap rantai kunci" },
+    snSearch:     { en: "Search e.g. Tan, Lim, 陈", zh: "搜索，例如 陈、Tan、Lim", ms: "Cari cth. Tan, Lim, 陈" },
+    other:        { en: "Other<br>not listed", zh: "其他<br>不在列表", ms: "Lain<br>tiada dalam senarai" },
+    notFound:     { en: "Not found. Tap \"Other\" to type your surname.", zh: "找不到。请点击“其他”输入您的姓氏。", ms: "Tiada. Ketik \"Lain\" untuk menaip nama keluarga anda." },
+    typeSurname:  { en: "Type surname, e.g. 欧阳 or Au-Yong", zh: "输入姓氏，例如 欧阳", ms: "Taip nama keluarga, cth. 欧阳 atau Au-Yong" },
+    add:          { en: "Add", zh: "加入", ms: "Tambah" },
+    slotChoose:   { en: "choose", zh: "请选择", ms: "pilih" },
+    chosenOf:     { en: "Chosen {n} of {t}", zh: "已选 {n} / {t}", ms: "Dipilih {n} daripada {t}" },
+    allChosen:    { en: "All {t} chosen ✓", zh: "已选好 {t} 个 ✓", ms: "Semua {t} dipilih ✓" },
+    allChosenFull:{ en: "All {t} chosen. Tap × on one to change it.", zh: "已选满 {t} 个。点 × 可更换。", ms: "Semua {t} dipilih. Ketik × untuk menukar." },
+    notListed:    { en: "not listed", zh: "不在列表", ms: "tiada dalam senarai" },
+    packOf:       { en: "(pack of {n})", zh: "（{n} 个装）", ms: "(pek {n})" },
+    estTotal:     { en: "Estimated total", zh: "预计总额", ms: "Anggaran jumlah" },
+    finalNote:    { en: "Final total confirmed on WhatsApp before payment.", zh: "付款前会在WhatsApp确认最终总额。", ms: "Jumlah akhir disahkan di WhatsApp sebelum bayaran." },
+    willQuote:    { en: "We'll reply with a quote.", zh: "我们会回复报价。", ms: "Kami akan balas dengan sebut harga." },
+    willConfirm:  { en: "We'll confirm the price on WhatsApp.", zh: "我们会在WhatsApp确认价格。", ms: "Kami akan sahkan harga di WhatsApp." },
+    sendOrder:    { en: "💬 Send order on WhatsApp", zh: "💬 用 WhatsApp 发送订单", ms: "💬 Hantar pesanan di WhatsApp" },
+    forPrice:     { en: "{n} for {p}", zh: "{n} 套 {p}", ms: "{n} untuk {p}" },
+    close:        { en: "Close", zh: "关闭", ms: "Tutup" }
+  };
+
+  /* =========================================================
+     Code below runs the page. No need to edit for daily use.
+     ========================================================= */
+
+  // ----- Language -----
+  function pickLang() {
+    try { const saved = localStorage.getItem("lang"); if (saved) return saved; } catch (e) {}
+    const nav = (navigator.language || "").toLowerCase();
+    if (nav.startsWith("zh")) return "zh";
+    if (nav.startsWith("ms") || nav.startsWith("id")) return "ms";
+    return DEFAULT_LANG;
+  }
+  let lang = pickLang();
+
+  // L(): pick the current language from a {en, zh, ms} object (plain text is returned as is)
+  const L = v => v == null ? "" : typeof v === "object" ? (v[lang] ?? v.en ?? "") : v;
+  // EN(): always English, used for your WhatsApp orders
+  const EN = v => v == null ? "" : typeof v === "object" ? (v.en ?? "") : v;
+  // t(): a word from the UI list, with {n} style blanks filled in
+  const t = (key, vars = {}) => L(UI[key]).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+
+  const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  const rm = n => "RM " + n.toFixed(2);
+  const isService = p => p.category === "Custom Services";
+  const snFile = ch => "u" + ch.codePointAt(0).toString(16) + ".jpg";   // 陈 -> u9648.jpg
+  // stop special characters in text breaking the HTML
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  document.getElementById("hero-wa").href   = waLink("Hi Cadence Gearworks, I'd like to order.");
+  document.getElementById("custom-wa").href = waLink("Hi Cadence Gearworks, I'd like a quote for a custom / bulk order.");
+  document.getElementById("float-wa").href  = waLink("Hi Cadence Gearworks!");
+
+  /* ---------------- Filters & product grid ---------------- */
+  let activeCategory = "All";
+  const activeTags = new Set();
+  let searchText = "";
+  const grid = document.getElementById("product-grid");
+  const catRow = document.getElementById("cat-chips");
+  const tagRow = document.getElementById("tag-chips");
+
+  function buildChips() {
+    catRow.innerHTML = "";
+    // only show categories and tags that have products
+    const usedCats = Object.keys(CATEGORIES).filter(c => PRODUCTS.some(p => p.category === c));
+    ["All", ...usedCats].forEach(cat => {
+      const b = document.createElement("button");
+      b.className = "chip" + (cat === activeCategory ? " active" : "");
+      const n = cat === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat).length;
+      b.innerHTML = `<span>${esc(cat === "All" ? t("all") : L(CATEGORIES[cat]))}</span><small>${n}</small>`;
+      b.onclick = () => {
+        activeCategory = cat;
+        catRow.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+        render();
+      };
+      catRow.appendChild(b);
+    });
+
+    tagRow.innerHTML = "";
+    Object.keys(TAGS).filter(k => PRODUCTS.some(p => p.tags.includes(k))).forEach(key => {
+      const b = document.createElement("button");
+      b.className = "chip tag" + (activeTags.has(key) ? " active" : "");
+      b.textContent = L(TAGS[key]);
+      b.onclick = () => {
+        if (activeTags.has(key)) activeTags.delete(key); else activeTags.add(key);
+        b.classList.toggle("active");
+        render();
+      };
+      tagRow.appendChild(b);
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", e => {
+    searchText = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  function clearFilters() {
+    activeCategory = "All"; activeTags.clear(); searchText = "";
+    document.getElementById("search").value = "";
+    buildChips();
+    render();
+  }
+
+  // search works in all three languages
+  const allText = v => typeof v === "object" ? Object.values(v).join(" ") : String(v || "");
+  function matches(p) {
+    const inCategory = activeCategory === "All" || p.category === activeCategory;
+    const hasAllTags = [...activeTags].every(tg => p.tags.includes(tg));
+    const text = [allText(p.name), allText(p.desc), allText(CATEGORIES[p.category]), ...p.tags.map(tg => allText(TAGS[tg]))].join(" ").toLowerCase();
+    return inCategory && hasAllTags && (searchText === "" || text.includes(searchText));
+  }
+
+  function priceLabel(p) {
+    if (p.price == null) return isService(p) ? t("quoteReq") : t("askPrice");
+    return rm(p.price);
+  }
+
+  function imgTag(src, alt) {
+    return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.textContent='📷'">`;
+  }
+
+  function render() {
+    const list = PRODUCTS.filter(matches);
+    grid.innerHTML = "";
+
+    const filtering = activeCategory !== "All" || activeTags.size > 0 || searchText !== "";
+    const countEl = document.getElementById("result-count");
+    countEl.textContent = t("showing", { n: list.length, t: PRODUCTS.length });
+    if (filtering) {
+      const clr = document.createElement("button");
+      clr.textContent = t("clear");
+      clr.onclick = clearFilters;
+      countEl.appendChild(clr);
+    }
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="empty">${t("noMatch")}</div>`;
+      return;
+    }
+
+    list.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="img">${imgTag(p.images[0], L(p.name))}</div>
+        <div class="body">
+          <div class="cat">${esc(L(CATEGORIES[p.category]))}</div>
+          <h3>${esc(L(p.name))}</h3>
+          <p>${esc(L(p.desc))}</p>
+          <div class="tags">${p.tags.map(tg => `<span>${esc(L(TAGS[tg]))}</span>`).join("")}</div>
+          <div class="price">${priceLabel(p)}</div>
+          <button class="btn btn-outline">${t("viewDetails")}</button>
+        </div>`;
+      card.onclick = () => { location.hash = p.id; };   // opening is handled by the hash (see bottom)
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- Product detail + order form ---------------- */
+  const overlay = document.getElementById("overlay");
+  const detail = document.getElementById("detail");
+  let current = null;   // the product being viewed
+
+  // How many items: the chosen pack size, or the quantity box
+  function getQty() {
+    const pk = detail.querySelector('input[name="pack"]:checked');
+    if (pk) return +pk.value;
+    const q = document.getElementById("qty");
+    return Math.max(1, parseInt(q && q.value) || 1);
+  }
+
+  // Price for a quantity, using the pack price or bundle deal if there is one
+  function itemsTotal(p, qty) {
+    if (p.price == null) return null;
+    if (p.packs) {
+      const pk = p.packs.find(x => x.qty === qty);
+      return pk ? pk.price : qty * p.price;
+    }
+    if (p.deal) {
+      const bundles = Math.floor(qty / p.deal.qty);
+      const rest = qty % p.deal.qty;
+      return bundles * p.deal.total + rest * p.price;
+    }
+    return qty * p.price;
+  }
+
+  function fieldHtml(o, i) {
+    const id = "opt" + i;
+    const star = o.required ? ' <span class="req">*</span>' : "";
+    let input;
+    if (o.type === "surname") {
+      const tiles = SURNAMES.map(([ch, rom]) =>
+        `<button type="button" class="sn" data-ch="${esc(ch)}" data-rom="${esc(rom.toLowerCase())}">
+           <img src="images/surnames/${snFile(ch)}" alt="${esc(ch)}" loading="lazy" onerror="this.style.visibility='hidden'">
+           <b>${esc(ch)}</b><small>${esc(rom.split(" ").slice(0, 2).join(" / "))}</small></button>`).join("");
+      input = `<div class="slots"></div>
+        <div class="sn-chosen"></div>
+        <input class="sn-search" type="search" placeholder="${esc(t("snSearch"))}">
+        <div class="sn-grid">
+          <button type="button" class="sn other" data-ch="__other"><span>＋</span>${t("other")}</button>
+          ${tiles}
+          <div class="sn-none" style="display:none">${esc(t("notFound"))}</div>
+        </div>
+        <div class="sn-add"><input class="sn-other-input" type="text" placeholder="${esc(t("typeSurname"))}"><button type="button" class="sn-add-btn">${t("add")}</button></div>
+        <input type="hidden" id="${id}">`;
+    } else if (o.type === "select") {
+      // the value is the choice number; the English text goes into the WhatsApp order
+      input = `<select id="${id}"><option value="">${t("choose")}</option>${o.choices.map((c, k) => `<option value="${k}">${esc(L(c))}</option>`).join("")}</select>`;
+    } else if (o.type === "textarea") {
+      input = `<textarea id="${id}" placeholder="${esc(L(o.placeholder))}"></textarea>`;
+    } else {
+      input = `<input id="${id}" type="text" placeholder="${esc(L(o.placeholder))}">`;
+    }
+    return `<div class="field" data-i="${i}">
+      <label for="${id}">${esc(L(o.label))}${star}</label>${input}
+      ${o.hint ? `<div class="hint">${esc(L(o.hint))}</div>` : ""}
+      <div class="err">${o.type === "surname" ? t("fillSurnames") : t("fillIn")}</div></div>`;
+  }
+
+  function openProduct(p) {
+    current = p;
+    const service = isService(p);
+    const specRows = (p.details || []).map(([k, v]) => `<tr><td>${esc(L(k))}</td><td>${esc(L(v))}</td></tr>`).join("");
+    const thumbs = p.images.length > 1
+      ? `<div class="thumbs">${p.images.map((src, i) => `<button data-src="${esc(src)}" class="${i === 0 ? "active" : ""}">${imgTag(src, L(p.name))}</button>`).join("")}</div>`
+      : "";
+    const deliveryHtml = DELIVERY.map((d, i) => `
+      <label><input type="radio" name="delivery" value="${d.id}" ${i === 0 ? "checked" : ""}>
+        ${esc(L(d.label))}<span class="cost">${d.cost == null ? t("quoted") : d.cost === 0 ? t("free") : rm(d.cost)}</span></label>`).join("");
+
+    detail.innerHTML = `
+      <button class="close" id="close" aria-label="${esc(t("close"))}">×</button>
+      <div class="gallery">
+        <div class="img" id="main-img">${imgTag(p.images[0], L(p.name))}</div>
+        ${thumbs}
+      </div>
+      <div class="info">
+        <div class="cat">${esc(L(CATEGORIES[p.category]))}</div>
+        <h2>${esc(L(p.name))}</h2>
+        <div class="price">${priceLabel(p)}${p.deal ? ` <small style="font-size:.9rem;font-weight:600">· ${t("forPrice", { n: p.deal.qty, p: rm(p.deal.total) })}</small>` : ""}</div>
+        <p class="long">${esc(L(p.long || p.desc))}</p>
+        ${specRows ? `<table class="specs">${specRows}</table>` : ""}
+
+        <div class="order-box">
+          <h3>${service ? t("reqQuote") : t("orderItem")}</h3>
+          ${p.packs ? `
+          <div class="field">
+            <label>${t("choosePack")}</label>
+            <div class="packs">${p.packs.map((k, i) => `
+              <label><input type="radio" name="pack" value="${k.qty}" ${i === 0 ? "checked" : ""}>
+                <b>${t(k.qty > 1 ? "pcs" : "pc", { n: k.qty })}</b><span class="pp">${rm(k.price)}</span></label>`).join("")}
+            </div>
+          </div>` : ""}
+          ${p.options.map(fieldHtml).join("")}
+
+          ${p.packs ? "" : `
+          <div class="field">
+            <label>${t("quantity")}</label>
+            <div class="qty">
+              <button type="button" id="minus">−</button>
+              <input id="qty" type="number" min="1" value="1" inputmode="numeric">
+              <button type="button" id="plus">+</button>
+            </div>
+          </div>`}
+
+          ${service ? "" : `
+          <div class="field">
+            <label>${t("delivery")}</label>
+            <div class="delivery">${deliveryHtml}</div>
+          </div>
+          <div class="field" id="postcode-field">
+            <label for="postcode">${t("postcode")}</label>
+            <input id="postcode" type="text" inputmode="numeric" placeholder="81300">
+            <div class="hint">${t("postcodeHint")}</div>
+          </div>`}
+
+          <div class="total" id="total"></div>
+          <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener">${t("sendOrder")}</a>
+        </div>
+      </div>`;
+
+    // --- wire up the pop-up ---
+    document.getElementById("close").onclick = closeProduct;
+
+    detail.querySelectorAll(".thumbs button").forEach(b => b.onclick = () => {
+      document.getElementById("main-img").innerHTML = imgTag(b.dataset.src, L(p.name));
+      detail.querySelectorAll(".thumbs button").forEach(x => x.classList.toggle("active", x === b));
+    });
+
+    const qty = document.getElementById("qty");
+    if (qty) {
+      document.getElementById("minus").onclick = () => { qty.value = Math.max(1, (+qty.value || 1) - 1); qtyChanged(); };
+      document.getElementById("plus").onclick  = () => { qty.value = (+qty.value || 0) + 1; qtyChanged(); };
+      qty.oninput = qtyChanged;
+    }
+    detail.querySelectorAll('input[name="pack"]').forEach(r => r.onchange = qtyChanged);
+    detail.querySelectorAll('input[name="delivery"]').forEach(r => r.onchange = updateTotal);
+    detail.querySelectorAll(".field[data-i] input, .field[data-i] select, .field[data-i] textarea")
+      .forEach(el => el.oninput = el.onchange = () => el.closest(".field").classList.remove("error"));
+    refreshSlots = () => {};
+    detail.querySelectorAll(".sn-grid").forEach(setupSurnamePicker);
+    document.getElementById("send").onclick = sendOrder;
+
+    updateTotal();
+    overlay.classList.add("open");
+    document.body.classList.add("no-scroll");
+    detail.scrollTop = 0;
+  }
+
+  // When pack size or quantity changes: update surname slots and the total
+  let refreshSlots = () => {};
+  function qtyChanged() { refreshSlots(); updateTotal(); }
+
+  // Surname picker: one surname per keychain. Tap a design to add it,
+  // or "Other" to type one. Tap × on a chosen name to remove it.
+  function setupSurnamePicker(gridEl) {
+    const field = gridEl.closest(".field");
+    const hidden = field.querySelector('input[type="hidden"]');
+    const search = field.querySelector(".sn-search");
+    const addBox = field.querySelector(".sn-add");
+    const otherIn = field.querySelector(".sn-other-input");
+    const addBtn = field.querySelector(".sn-add-btn");
+    const slotsEl = field.querySelector(".slots");
+    const chosen = field.querySelector(".sn-chosen");
+    const none = field.querySelector(".sn-none");
+    const tiles = [...gridEl.querySelectorAll(".sn")];
+    let picks = [];   // e.g. [{ name: "陈" }, { name: "欧阳", other: true }]
+
+    const show = x => x.other ? `${x.name} (${t("notListed")})` : x.name;
+
+    function draw() {
+      const need = getQty();
+      picks = picks.slice(0, need);   // pack got smaller: drop extra names
+      let html = "";
+      for (let k = 0; k < need; k++) {
+        html += picks[k]
+          ? `<span class="slot">${k + 1}. ${esc(show(picks[k]))} <button type="button" data-k="${k}" aria-label="×">×</button></span>`
+          : `<span class="slot empty">${k + 1}. ${t("slotChoose")}</span>`;
+      }
+      slotsEl.innerHTML = html;
+      slotsEl.querySelectorAll("button").forEach(b => b.onclick = () => { picks.splice(+b.dataset.k, 1); draw(); });
+      tiles.forEach(tl => tl.classList.toggle("active", picks.some(x => !x.other && x.name === tl.dataset.ch)));
+      chosen.textContent = picks.length < need ? t("chosenOf", { n: picks.length, t: need }) : t("allChosen", { t: need });
+      // the order always lists names in English wording
+      hidden.value = picks.length === need ? picks.map((x, k) => `${k + 1}. ${x.name}${x.other ? " (not listed)" : ""}`).join("\n") : "";
+      if (hidden.value) field.classList.remove("error");
+    }
+
+    function add(item) {
+      const need = getQty();
+      if (picks.length >= need) { chosen.textContent = t("allChosenFull", { t: need }); return; }
+      picks.push(item);
+      draw();
+    }
+
+    tiles.forEach(tl => tl.onclick = () => {
+      if (tl.dataset.ch === "__other") { addBox.style.display = "flex"; otherIn.focus(); return; }
+      add({ name: tl.dataset.ch });
+      // show the chosen design as the big photo
+      document.getElementById("main-img").innerHTML = imgTag("images/surnames/" + snFile(tl.dataset.ch), tl.dataset.ch);
+      detail.querySelectorAll(".thumbs button").forEach(x => x.classList.remove("active"));
+    });
+
+    function addOther() {
+      const v = otherIn.value.trim();
+      if (!v) return;
+      add({ name: v, other: true });
+      otherIn.value = "";
+    }
+    addBtn.onclick = addOther;
+    otherIn.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addOther(); } };
+
+    search.oninput = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      tiles.forEach(tl => {
+        if (tl.dataset.ch === "__other") return;     // "Other" always stays visible
+        const hit = !q || tl.dataset.ch.includes(q) || tl.dataset.rom.split(" ").some(r => r.startsWith(q));
+        tl.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      none.style.display = shown ? "none" : "";
+    };
+
+    refreshSlots = draw;
+    draw();
+  }
+
+  function closeProduct() {
+    overlay.classList.remove("open");
+    document.body.classList.remove("no-scroll");
+    current = null;
+    // remove the #product part of the link without jumping the page
+    if (location.hash) {
+      try { history.pushState("", document.title, location.pathname + location.search); }
+      catch (err) { location.hash = ""; }
+    }
+  }
+
+  function getDelivery() {
+    const r = detail.querySelector('input[name="delivery"]:checked');
+    return r ? DELIVERY.find(d => d.id === r.value) : null;
+  }
+
+  function updateTotal() {
+    const p = current;
+    const q = getQty();
+    const items = itemsTotal(p, q);
+    const d = getDelivery();
+    const pc = document.getElementById("postcode-field");
+    if (pc) pc.style.display = d && d.id === "pickup" ? "none" : "";
+
+    let html = "";
+    if (items == null) {
+      html = `<div class="note">${isService(p) ? t("willQuote") : t("willConfirm")}</div>`;
+    } else {
+      html += `<div class="row"><span>${esc(L(p.name))} ${p.packs ? t("packOf", { n: q }) : "× " + q}</span><span>${rm(items)}</span></div>`;
+      if (d) html += `<div class="row"><span>${esc(L(d.label))}</span><span>${d.cost == null ? t("quoted") : rm(d.cost)}</span></div>`;
+      const grand = items + (d && d.cost != null ? d.cost : 0);
+      html += `<div class="row grand"><span>${t("estTotal")}</span><span>${rm(grand)}</span></div>`;
+      html += `<div class="note">${t("finalNote")}</div>`;
+    }
+    document.getElementById("total").innerHTML = html;
+  }
+
+  // Build the WhatsApp message. It is always in English (surnames stay in Chinese)
+  function sendOrder(e) {
+    const p = current;
+    const link = e.currentTarget;
+    let ok = true;
+    const lines = [];
+
+    p.options.forEach((o, i) => {
+      const el = document.getElementById("opt" + i);
+      let val = el.value.trim();
+      const field = el.closest(".field");
+      if (o.required && !val) { field.classList.add("error"); ok = false; }
+      if (val && o.type === "select") val = EN(o.choices[+val]);
+      const key = EN(o.label);
+      if (val) lines.push(o.type === "textarea" || val.includes("\n") ? `${key}:\n${val}` : `${key}: ${val}`);
+    });
+    if (!ok) {
+      e.preventDefault();   // stop the link opening WhatsApp
+      detail.querySelector(".field.error").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const q = getQty();
+    const d = getDelivery();
+    const pcEl = document.getElementById("postcode");
+    const items = itemsTotal(p, q);
+
+    let msg = `Hi Cadence Gearworks, ${isService(p) ? "I'd like a quote for" : "I'd like to order"}:\n`;
+    msg += p.packs ? `*${EN(p.name)}*, pack of ${q}\n` : `*${EN(p.name)}* × ${q}\n`;
+    lines.forEach(l => msg += l + "\n");
+    if (d) {
+      msg += `Delivery: ${EN(d.label)}`;
+      if (d.id !== "pickup" && pcEl && pcEl.value.trim()) msg += `, ${pcEl.value.trim()}`;
+      msg += "\n";
+    }
+    if (items != null) {
+      const grand = items + (d && d.cost != null ? d.cost : 0);
+      msg += `Estimated total: ${rm(grand)}\n`;
+    }
+    if (lang !== "en") msg += `(Customer language: ${lang === "zh" ? "Chinese" : "Malay"})\n`;
+    if (location.protocol.startsWith("http")) msg += `\n(${location.origin + location.pathname}#${p.id})`;
+
+    link.href = waLink(msg);   // the link then opens WhatsApp with this message
+  }
+
+  // close by tapping the dark background or pressing Esc
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeProduct(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && current) closeProduct(); });
+
+  // Each product has its own link, e.g. yoursite/#keychain-surname
+  function openFromHash() {
+    const id = location.hash.slice(1);
+    const p = PRODUCTS.find(x => x.id === id);
+    if (p) openProduct(p);
+    else if (current) { overlay.classList.remove("open"); document.body.classList.remove("no-scroll"); current = null; }
+  }
+  window.addEventListener("hashchange", openFromHash);
+
+  /* ---------------- Switching language ---------------- */
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t(el.dataset.t));
+    document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+    document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    buildChips();
+    render();
+    if (current) openProduct(current);   // redraw an open product in the new language
+  }
+  document.querySelectorAll("#lang button").forEach(b => b.onclick = () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    applyLang();
+  });
+
+  applyLang();
+  openFromHash();
+}
+</script>
+</body>
+</html>
