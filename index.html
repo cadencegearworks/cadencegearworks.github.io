@@ -396,7 +396,7 @@
               zh: "用天然胶合板切割您的姓氏，并雕刻边框。轻巧、边缘光滑，钥匙圈从我们的系列中随机搭配，每一个都略有不同。\n送给家人、新年或团聚的小小心意。",
               ms: "Nama keluarga anda dipotong daripada papan lapis asli dengan bingkai berukir. Ringan, tepi licin dan dilengkapi gelang kunci yang dipilih secara rawak daripada koleksi kami, jadi setiap satu sedikit berbeza.\nHadiah kecil yang bermakna untuk keluarga, Tahun Baru Cina atau perjumpaan." },
       price: 5.40,
-      // Pack prices. EDIT: your real prices. qty = how many keychains in the pack
+      // Pack prices for the website. EDIT: your real prices. qty = how many keychains in the pack
       packs: [
         { qty: 1, price: 5.40 },
         { qty: 2, price: 9.90 },
@@ -416,6 +416,37 @@
                   zh: "点击姓氏即可加入。每个钥匙扣选一个（可重复）。",
                   ms: "Ketik nama keluarga untuk menambah. Pilih satu untuk setiap rantai kunci (boleh ulang)." } }
       ]
+    }
+    ,
+    {
+      id: "tictactoe-goat",
+      category: "Games & Gifts",
+      tags: ["CNY", "Gift", "Wood"],
+      name: { en: "三羊开泰 · 2027 Year of the Goat Tic Tac Toe",
+              zh: "三羊开泰 · 2027羊年井字棋",
+              ms: "三羊开泰 · Tic Tac Toe Tahun Kambing 2027" },
+      desc: { en: "Get three in a row and you get 三羊, the Goat Year blessing. Two designs: Joy and Goat 福.",
+              zh: "连成三个就是「三羊」，羊年三羊开泰！两款设计：喜乐与羊福。",
+              ms: "Dapatkan tiga sebaris untuk 三羊, ucapan Tahun Kambing. Dua reka bentuk: Gembira dan Kambing 福." },
+      long: {
+        en: "Get three in a row and you get 三羊 (three goats), the classic Goat Year blessing for a prosperous year!\n\nLaser-engraved plywood with a pocket tray board, so pieces sit snugly and won't slide around. Easy for kids, fun for adults, and a lovely CNY gift or table decoration.\n\nHow to play: take turns placing your pieces. The first to get 3 in a row (across, down or diagonal) wins!",
+        zh: "连成三个就是「三羊」，羊年三羊开泰，新的一年兴旺发达！\n\n小孩易玩、大人也好玩，是新年送礼和桌面摆设的好选择。\n\n玩法：轮流放下棋子，先连成3个（横、竖或斜）者胜！",
+        ms: "Dapatkan tiga sebaris dan anda dapat 三羊 (tiga kambing), ucapan tradisi Tahun Kambing untuk tahun yang makmur!\n\nPapan lapis berukir laser dengan papan dulang poket, jadi buah permainan duduk kemas dan tidak tergelincir. Mudah untuk kanak-kanak, seronok untuk dewasa, dan hadiah Tahun Baru Cina yang cantik.\n\nCara bermain: bergilir-gilir meletakkan buah permainan. Siapa dapat 3 sebaris dahulu (melintang, menegak atau pepenjuru) menang!"
+      },
+      price: 16.90,
+      // Packs, each with its own contents. EDIT: pack prices
+      packs: [
+        { qty: 1, price: 16.90, label: { en: "Joy", zh: "喜乐", ms: "Gembira" } },
+        { qty: 2, price: 29.90, label: { en: "Joy + Goat 福", zh: "喜乐 + 羊福", ms: "Gembira + Kambing 福" } }
+      ],
+      images: ["images/tictactoe-goat.jpg", "images/tictactoe-goat-2.jpg", "images/tictactoe-goat-3.jpg", "images/tictactoe-joy.jpg", "images/tictactoe-joy-2.jpg"],
+      details: [
+        [{ en: "Material", zh: "材料", ms: "Bahan" }, { en: "Laser-engraved plywood", zh: "激光雕刻胶合板", ms: "Papan lapis berukir laser" }],
+        [{ en: "Each set", zh: "每套包含", ms: "Setiap set" }, { en: "1 × engraved board, 9 × wooden pieces", zh: "1 × 雕刻棋盘，9 × 木制棋子", ms: "1 × papan berukir, 9 × buah permainan kayu" }],
+        [{ en: "Designs", zh: "款式", ms: "Reka bentuk" }, { en: "Joy (5 樂 + 4 喜) · Goat 福 (5 goats + 4 福)", zh: "喜乐（5 个樂 + 4 个喜）· 羊福（5 个羊 + 4 个福）", ms: "Gembira (5 樂 + 4 喜) · Kambing 福 (5 kambing + 4 福)" }],
+        [{ en: "Note", zh: "注意", ms: "Nota" }, { en: "Natural wood: grain and colour vary slightly. Small parts, not for children under 3.", zh: "天然木材，木纹颜色略有不同。含小零件，不适合3岁以下儿童。", ms: "Kayu asli: ira dan warna berbeza sedikit. Bahagian kecil, tidak sesuai untuk kanak-kanak bawah 3 tahun." }]
+      ],
+      options: []
     }
   ];
 
@@ -731,7 +762,7 @@
             <label>${t("choosePack")}</label>
             <div class="packs">${p.packs.map((k, i) => `
               <label><input type="radio" name="pack" value="${k.qty}" ${i === 0 ? "checked" : ""}>
-                <b>${t(k.qty > 1 ? "pcs" : "pc", { n: k.qty })}</b><span class="pp">${rm(k.price)}</span></label>`).join("")}
+                <b>${k.label ? esc(L(k.label)) : t(k.qty > 1 ? "pcs" : "pc", { n: k.qty })}</b><span class="pp">${rm(k.price)}</span></label>`).join("")}
             </div>
           </div>` : ""}
           ${p.options.map(fieldHtml).join("")}
@@ -880,6 +911,13 @@
     }
   }
 
+  // Pack wording: its own label if it has one (e.g. "Joy + Goat 福"), else "(pack of 2)"
+  function packName(p, q, english) {
+    const pk = p.packs.find(x => x.qty === q);
+    if (pk && pk.label) return english ? EN(pk.label) : "(" + L(pk.label) + ")";
+    return english ? "pack of " + q : t("packOf", { n: q });
+  }
+
   function getDelivery() {
     const r = detail.querySelector('input[name="delivery"]:checked');
     return r ? DELIVERY.find(d => d.id === r.value) : null;
@@ -897,7 +935,7 @@
     if (items == null) {
       html = `<div class="note">${isService(p) ? t("willQuote") : t("willConfirm")}</div>`;
     } else {
-      html += `<div class="row"><span>${esc(L(p.name))} ${p.packs ? t("packOf", { n: q }) : "× " + q}</span><span>${rm(items)}</span></div>`;
+      html += `<div class="row"><span>${esc(L(p.name))} ${p.packs ? packName(p, q) : "× " + q}</span><span>${rm(items)}</span></div>`;
       if (d) html += `<div class="row"><span>${esc(L(d.label))}</span><span>${d.cost == null ? t("quoted") : rm(d.cost)}</span></div>`;
       const grand = items + (d && d.cost != null ? d.cost : 0);
       html += `<div class="row grand"><span>${t("estTotal")}</span><span>${rm(grand)}</span></div>`;
@@ -934,7 +972,7 @@
     const items = itemsTotal(p, q);
 
     let msg = `Hi Cadence Gearworks, ${isService(p) ? "I'd like a quote for" : "I'd like to order"}:\n`;
-    msg += p.packs ? `*${EN(p.name)}*, pack of ${q}\n` : `*${EN(p.name)}* × ${q}\n`;
+    msg += p.packs ? `*${EN(p.name)}*, ${packName(p, q, true)}\n` : `*${EN(p.name)}* × ${q}\n`;
     lines.forEach(l => msg += l + "\n");
     if (d) {
       msg += `Delivery: ${EN(d.label)}`;
