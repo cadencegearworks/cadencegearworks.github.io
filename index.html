@@ -85,8 +85,8 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
   .card { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.07); display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; }
   .card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.1); }
-  .img { aspect-ratio: 1 / 1; background: #efe6d6; display: flex; align-items: center; justify-content: center; color: var(--wood-dark); font-size: .9rem; overflow: hidden; }
-  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .img { aspect-ratio: 3 / 4; background: #faf6ef; display: flex; align-items: center; justify-content: center; color: var(--wood-dark); font-size: .9rem; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: contain; }
   .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
   .cat { font-size: .75rem; font-weight: 700; color: var(--wood-dark); text-transform: uppercase; letter-spacing: .5px; }
   .card h3 { font-size: 1.05rem; margin: 2px 0 4px; }
@@ -402,7 +402,7 @@
         { qty: 2, price: 9.90 },
         { qty: 5, price: 22.90 }
       ],
-      images: ["images/keychain-surname.jpg", "images/keychain-surname-2.jpg", "images/keyring-random.jpg"],
+      images: ["images/kc-0-cover.jpg", "images/kc-1-keychain.jpg", "images/kc-2-pick-and-cut.jpg", "images/kc-3-surname-list.jpg", "images/kc-4-keyring-random.jpg"],
       details: [
         [{ en: "Material", zh: "材料", ms: "Bahan" },     { en: "Plywood, natural wood colour", zh: "胶合板，天然木色", ms: "Papan lapis, warna kayu asli" }],
         [{ en: "Size", zh: "尺寸", ms: "Saiz" },          { en: "About 4 × 4 cm (varies by character)", zh: "约 4 × 4 厘米（视字而定）", ms: "Kira-kira 4 × 4 cm (bergantung pada aksara)" }],
@@ -439,7 +439,7 @@
         { qty: 1, price: 16.90, label: { en: "Joy", zh: "喜乐", ms: "Gembira" } },
         { qty: 2, price: 29.90, label: { en: "Joy + Goat 福", zh: "喜乐 + 羊福", ms: "Gembira + Kambing 福" } }
       ],
-      images: ["images/tictactoe-goat.jpg", "images/tictactoe-goat-2.jpg", "images/tictactoe-goat-3.jpg", "images/tictactoe-joy.jpg", "images/tictactoe-joy-2.jpg"],
+      images: ["images/ig-1-two-designs.jpg", "images/ig-2-goat.jpg", "images/ig-3-goat-play.jpg", "images/ig-4-joy.jpg", "images/ig-5-joy-play.jpg"],
       details: [
         [{ en: "Material", zh: "材料", ms: "Bahan" }, { en: "Laser-engraved plywood", zh: "激光雕刻胶合板", ms: "Papan lapis berukir laser" }],
         [{ en: "Each set", zh: "每套包含", ms: "Setiap set" }, { en: "1 × engraved board, 9 × wooden pieces", zh: "1 × 雕刻棋盘，9 × 木制棋子", ms: "1 × papan berukir, 9 × buah permainan kayu" }],
